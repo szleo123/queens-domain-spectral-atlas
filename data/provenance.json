@@ -1,0 +1,24 @@
+{
+  "sourceGeometry": "https://queensdomainatlas.com/maps/3d/world.bin.gz",
+  "sourceMetadata": "https://queensdomainatlas.com/maps/3d/index.html",
+  "retrieved": "2026-11-29",
+  "build": "26496428",
+  "sourceSHA256": "65f3ab7a462f4c14dff9466e25ede913062a614c6900f5fbae2bd5554d83f168",
+  "outputSHA256": "cbe167a88ca4fd685e7d11bed032f9b02b31e31e1abcb73cabf15eda4e9c7a38",
+  "coordinates": "Right-handed Z-up: X = Unreal X, Y = -Unreal Y, Z = Unreal Z",
+  "units": "metres",
+  "geometryMethod": "LOD0 render-section triangles from architectural static-mesh components with no attachment parent, composed with serialized component and streamed-level transforms. Exact coincident positions welded. No decimation. Sky domes, global ocean, props, collision helpers, dynamic actors and inherited components omitted. Cinematic stages are separate selectable sets; their editor placements do not establish geographic connections. Selected inherited forest scenery and Dekanima growth components are resolved from their templates and attachment chains. Authored cubic spline segments are baked from serialized spline parameters. The Dekanima event growth and removable tower flesh are separate visibility layers. Coordinates reflect Unreal Y once to correct handedness, with reversed triangle winding.",
+  "preparation": [
+    "Preserved vertex positions and triangle winding; no rescaling or decimation.",
+    "Applied source area-ownership partitions, with witness vertices and triangle indices validated.",
+    "Removed source-identified nonarchitectural curtain/effect faces.",
+    "Computed crease and boundary edges at 32 degrees, omitting segments under 0.65 metres."
+  ],
+  "omitted": [
+    "Separate stages and cutscene sets",
+    "Temporary tower flesh and boss overgrowth",
+    "Source-identified exterior curtain and effect sheets"
+  ],
+  "physicalLinks": "Community walkthrough relationships only; no exact endpoint pairs or route polylines.",
+  "rights": "Queen’s Domain geometry belongs to Freshly Baked Games LLC and Future Friends Games. Source extraction and partitions credited to Queen’s Domain Atlas. Unofficial personal study."
+}

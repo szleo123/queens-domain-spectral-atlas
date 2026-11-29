@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Queen’s Domain · Spectral Atlas</title>
+  <meta name="description" content="Study the architecture of Queen’s Domain in a transparent, interactive 3D atlas.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header>
+    <div class="identity"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M4 8 11 16 18 5 25 16 32 8 28 26H8Z M8 31H28 M13 36H23"/></svg><div><h1>Queen’s Domain</h1><span>SPECTRAL ATLAS</span></div></div>
+    <nav aria-label="Atlas view"><button class="active" data-mode="world">World</button><button data-mode="study">Area study</button><button data-mode="connections">Connections</button></nav>
+    <div class="header-right"><span class="edition">AN ARCHITECTURAL STUDY</span><button class="icon-button" id="about-button" aria-label="About this atlas">i</button></div>
+  </header>
+  <main>
+    <div id="viewport" aria-label="Interactive three dimensional map" tabindex="0"><div id="labels"></div><div id="tooltip" hidden></div></div>
+    <section id="loading" aria-live="polite"><div class="loading-emblem">◇</div><h2>Unfolding the world</h2><p id="load-status">Loading the island’s architecture…</p><div class="loading-track"><div id="load-progress"></div></div><button id="retry" hidden>Try again</button></section>
+    <aside class="panel regions-panel">
+      <div class="panel-heading"><span>THE WORLD</span><span class="count">15 areas</span></div>
+      <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input id="search" type="search" placeholder="Find an area…" aria-label="Find an area"></label>
+      <button id="all-areas" class="world-button selected"><span>◎</span> Entire world <span class="key">Esc</span></button>
+      <div id="region-list"></div>
+      <div class="sidebar-foot"><span class="tiny-swatch"></span><span id="region-hint">Select an area to see through its surroundings.</span></div>
+    </aside>
+    <section class="scene-title" aria-live="polite"><div class="eyebrow" id="scene-kicker">ISLE OF NEASIED & THE WORLDS BELOW</div><h2 id="scene-heading">A world, intertwined.</h2><p id="scene-description">Explore the architecture behind the journey.</p></section>
+    <aside class="panel detail-panel" id="detail-panel" hidden>
+      <div class="panel-heading"><span id="detail-group">AREA STUDY</span><button id="clear-selection" class="close" aria-label="Clear selection">×</button></div>
+      <h2 id="detail-title"></h2><p id="detail-description"></p>
+      <div class="metrics"><div><span>Vertical span</span><strong id="detail-span"></strong></div><div><span>Elevation</span><strong id="detail-elevation"></strong></div></div>
+      <div class="detail-actions"><button id="focus">Focus area</button><button id="isolate" aria-pressed="false">Isolate</button></div>
+      <label class="compare-label" for="compare">COMPARE WITH</label><select id="compare"><option value="">Choose another area</option></select>
+      <div id="connection-detail"></div>
+    </aside>
+    <div id="network-panel" class="panel" hidden><div class="panel-heading"><span>AREA CONNECTIONS</span><button class="close" id="close-network" aria-label="Close connections">×</button></div><h2>How the world connects</h2><p id="network-note"></p><div id="network"></div></div>
+    <div class="view-tools" aria-label="Camera controls"><button id="fit" title="Fit visible areas (F)" aria-label="Fit visible areas">⛶</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><div></div><button data-camera="perspective" class="active" title="Angled view" aria-label="Angled view">◇</button><button data-camera="top" title="Top view" aria-label="Top view">⊞</button><button data-camera="side" title="Side view" aria-label="Side view">⊟</button></div>
+    <div class="view-caption"><span id="layout-caption">ACTUAL SPATIAL LAYOUT</span><span id="scale">—</span></div>
+    <section class="panel controls" aria-label="Map appearance">
+      <div class="control-block transparency"><label for="opacity">Transparency <output id="opacity-value">78%</output></label><input id="opacity" type="range" min="0" max="95" value="78"></div>
+      <div class="control-block cut"><label for="cut-height">Slice height <output id="cut-value">Full height</output></label><input id="cut-height" type="range" min="-490" max="320" value="320"></div>
+      <div class="control-toggles"><button id="edges-toggle" class="active" aria-pressed="true">Outlines</button><button id="labels-toggle" class="active" aria-pressed="true">Names</button><button id="explode-toggle" aria-pressed="false">Separate layers</button></div>
+    </section>
+    <div class="help-line"><span>Drag to orbit</span><i>·</i><span>Right-drag to pan</span><i>·</i><span>Scroll to zoom</span><i>·</i><span>Double-click to focus</span><button id="reset">Reset view</button></div>
+    <button id="mobile-regions" class="panel">Areas</button>
+  </main>
+  <dialog id="about"><button id="close-about" class="close" aria-label="Close about">×</button><span class="eyebrow">ABOUT THIS STUDY</span><h2>The shape of a journey.</h2><p>A personal atlas for appreciating the spatial design of Queen’s Domain. Translucent surfaces reveal the rooms, passages and vertical relationships normally hidden during play.</p><h3>Real geometry, a new perspective</h3><p>Architecture and area assignments are derived from the public <a href="https://queensdomainatlas.com/" target="_blank" rel="noopener">Queen’s Domain Atlas</a> geometry, build <span id="build-id"></span>. Coordinates and scale are preserved. The source omits some dynamic and inherited objects; this is an architectural study, not a complete collision or traversal model.</p><p>Separate stages and cinematic sets are omitted. Temporary flesh and overgrowth are hidden. The layer-separation control is a diagrammatic view; use Actual spatial layout to judge distances.</p><h3>Reading connections</h3><p id="about-connections">Connections are displayed only where supported by source evidence. Spatial proximity alone does not establish a passage.</p><h3>Credits</h3><p>Queen’s Domain and its geometry belong to Freshly Baked Games LLC and Future Friends Games. Source geometry and area partition data: Queen’s Domain Atlas. Viewer built with <a href="vendor/THREE-LICENSE.txt" target="_blank">Three.js (MIT)</a>. Unofficial fan project.</p><a class="source-link" href="data/provenance.json" target="_blank">Source and preparation notes</a></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "build": "26496428",
+  "gameVersion": "1.01.05",
+  "conclusion": "No explicit physical inter-area adjacency graph or paired entrance endpoints exists in these three JSON files. Physical links below are reported by community walkthroughs, not extracted graph edges. Do not draw them as exact paths.",
+  "coordinateSystem": "Right-handed Z-up metres: x=atlas.pos[0]/100; y=-atlas.pos[1]/100; z=atlas.pos[2]/100.",
+  "map2dTo3d": {
+    "gr": "neasied",
+    "aqr": "obmuer",
+    "lib": "tower",
+    "maus": "mausoleum",
+    "au": "ancient",
+    "au-droptunnel": "shaft",
+    "cs": "castle",
+    "sz": "underworld",
+    "prison": "prison",
+    "ros": "sin",
+    "swamp": "swamp",
+    "frs": "forest",
+    "sg": "garden",
+    "umbada": "shop"
+  },
+  "criticalLimits": [
+    "travelPosition is an approach/teleport landing for a marker, not the far end of a world transition.",
+    "doorPosition and doorNormal describe local doors; they do not identify a destination region.",
+    "Region anchorUnrealMetres are label anchors, not entrances or exact region centers.",
+    "Some model geometry is shared or split between areas; do not infer navigation from bounding box overlaps.",
+    "Cinematic stages retain editor placements and do not establish geographic connections.",
+    "The source has a door named Entrance at [0,0,0] marked verified; positionVerified alone is not enough to assert correct physical entrance semantics.",
+    "The known roofed-well descent to Verdant Hollow is near Deimpo approach, but its exact source region is not established in these files; omitted as a spatial edge."
+  ],
+  "reportedPhysicalConnections": [
+    {
+      "id": "reported-neasied-obmuer",
+      "from": "neasied",
+      "to": "obmuer",
+      "label": "Crossing to Obmuer",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-isle-and-obmuer.html",
+      "evidence": "Cross from the starting island toward the temple.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-neasied-tower",
+      "from": "neasied",
+      "to": "tower",
+      "label": "Tower entrance",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-isle-and-obmuer.html",
+      "evidence": "Reach the Tower front ledge.",
+      "requirements": "Two dashes reach the front ledge; three beacons open the Tower doors.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-tower-mausoleum",
+      "from": "tower",
+      "to": "mausoleum",
+      "label": "Broken bridge",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-tower-and-deimpo.html",
+      "evidence": "Exit near Budaen and cross the broken bridge.",
+      "requirements": "Acid Vial clears growth; normal crossing needs three dashes.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-mausoleum-shaft",
+      "from": "mausoleum",
+      "to": "shaft",
+      "label": "Descent past King Gius",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-tower-and-deimpo.html",
+      "evidence": "The metal passage beyond Gius descends into the shaft.",
+      "requirements": "Defeat Poenir and Duenir.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-shaft-ancient",
+      "from": "shaft",
+      "to": "ancient",
+      "label": "Ducts to Overlook",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-ancient-world.html",
+      "evidence": "Flooded ducts and a cave lead to Overlook.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-ancient-castle",
+      "from": "ancient",
+      "to": "castle",
+      "label": "Castle bridge",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-ancient-world.html",
+      "evidence": "Cross the bridge to the castle.",
+      "requirements": "Shut down three power stations; defeat Saijha.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-ancient-sin",
+      "from": "ancient",
+      "to": "sin",
+      "label": "Ridge and roof descent",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "Leave the Wave Gun tower for the reddish shelf and descend.",
+      "requirements": "Five dashes described by the source.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-sin-forest",
+      "from": "sin",
+      "to": "forest",
+      "label": "Pinnacle opening",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "The opening by Pinnacle Anteroom leads toward Verdant Hollow.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-forest-prison",
+      "from": "forest",
+      "to": "prison",
+      "label": "Cliff Edge lift",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "The lift by Cliff Edge enters Forgotten Dungeon.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-forest-swamp",
+      "from": "forest",
+      "to": "swamp",
+      "label": "Blood Angel gate",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "The red gate connects Verdant Hollow toward Rotting Cavern.",
+      "requirements": "Blood Angel Josami Key.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-neasied-underworld",
+      "from": "neasied",
+      "to": "underworld",
+      "label": "Cemetery tunnel",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "The dark tunnel opposite Cemetery Precipice enters Underworld.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-obmuer-swamp",
+      "from": "obmuer",
+      "to": "swamp",
+      "label": "Shipwreck cave",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+      "evidence": "A cave opposite the stranded raider ship leads into the upper cavern.",
+      "requirements": "",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-forest-puwema",
+      "from": "forest",
+      "to": "puwema",
+      "label": "Green-lit arch",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-akunra-and-mementos.html",
+      "evidence": "Enter the temple above Verdant Hollow.",
+      "requirements": "Dispel eight Sipeha seals.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    },
+    {
+      "id": "reported-mausoleum-shop",
+      "from": "mausoleum",
+      "to": "shop",
+      "label": "Roof to wooded islet",
+      "kind": "physical-connection-reported",
+      "source": "https://queensdomainatlas.com/areas/walkthrough-akunra-and-mementos.html",
+      "evidence": "Dash from Deimpo rooftop toward the wooded islet.",
+      "requirements": "Akunra described by the source.",
+      "evidenceLevel": "community-walkthrough",
+      "exactEndpoints": null,
+      "routePolyline": null,
+      "directionality": "not fully verified"
+    }
+  ],
+  "wingAltarNetwork": {
+    "source": "https://queensdomainatlas.com/areas/crystal-monuments-and-wing-altars.html",
+    "type": "fast-travel",
+    "rule": "Any activated Wing Altar can travel to another visited altar. Network edges are transport links, never physical corridors.",
+    "nodes": [
+      {
+        "id": "landmark-gr-areaname-altar",
+        "region": "neasied",
+        "name": "Isle of Neasied",
+        "position": [
+          134.15076,
+          13.21867,
+          42.37012
+        ],
+        "actor": "Teleporter_GR",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-aqr-areaname-altar",
+        "region": "obmuer",
+        "name": "Obmuer Temple",
+        "position": [
+          -59.08121,
+          160.46814,
+          11.42097
+        ],
+        "actor": "Teleporter_Aqr",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-lib-areaname-altar",
+        "region": "tower",
+        "name": "Tower of Knowledge",
+        "position": [
+          288.16801,
+          45.37062,
+          84.02361
+        ],
+        "actor": "Teleporter_Lib",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-maus-areaname-altar",
+        "region": "mausoleum",
+        "name": "Deimpo Mausoleum",
+        "position": [
+          -43.109930000000006,
+          -134.90697,
+          -44.600469999999994
+        ],
+        "actor": "Teleporter_Maus",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-au-areaname-altar",
+        "region": "ancient",
+        "name": "Ancient World",
+        "position": [
+          -514.89492,
+          -150.55344,
+          -335.16535000000005
+        ],
+        "actor": "Teleporter_AI",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-cs-areaname-altar",
+        "region": "castle",
+        "name": "Siraatsu Castle",
+        "position": [
+          -554.0290600000001,
+          338.47945,
+          -386.11836000000005
+        ],
+        "actor": "Teleporter_2",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-ros-areaname-altar",
+        "region": "sin",
+        "name": "Record of Sin",
+        "position": [
+          -14.568779999999999,
+          -148.72494,
+          -397.16832
+        ],
+        "actor": "Teleporter_ROS",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-swamp-areaname-altar",
+        "region": "swamp",
+        "name": "Rotting Cavern",
+        "position": [
+          -308.61474999999996,
+          186.03275000000002,
+          -163.36304
+        ],
+        "actor": "Teleporter_Swamp",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-frs-areaname-altar",
+        "region": "forest",
+        "name": "Verdant Hollow",
+        "position": [
+          -52.435410000000005,
+          122.78739,
+          -184.86270000000002
+        ],
+        "actor": "Teleporter_Forest",
+        "positionVerifiedBySource": true
+      },
+      {
+        "id": "landmark-sg-areaname-altar",
+        "region": "garden",
+        "name": "Petrified Garden",
+        "position": [
+          45.01942,
+          271.02631,
+          -135.35478
+        ],
+        "actor": "Teleporter_SG",
+        "positionVerifiedBySource": true
+      }
+    ]
+  },
+  "specialAccess": {
+    "to": "garden",
+    "kind": "in-transit drop",
+    "source": "https://queensdomainatlas.com/areas/walkthrough-lenses-and-garden.html",
+    "note": "Step off a Wing Altar while in transit to enter Petrified Garden. This is not a verified spatial corridor from each region."
+  },
+  "sourceUrls": {
+    "opening": "https://queensdomainatlas.com/areas/walkthrough-isle-and-obmuer.html",
+    "tower": "https://queensdomainatlas.com/areas/walkthrough-tower-and-deimpo.html",
+    "ancient": "https://queensdomainatlas.com/areas/walkthrough-ancient-world.html",
+    "depths": "https://queensdomainatlas.com/areas/walkthrough-record-and-depths.html",
+    "garden": "https://queensdomainatlas.com/areas/walkthrough-lenses-and-garden.html",
+    "temple": "https://queensdomainatlas.com/areas/walkthrough-akunra-and-mementos.html",
+    "travel": "https://queensdomainatlas.com/areas/crystal-monuments-and-wing-altars.html",
+    "exits": "https://queensdomainatlas.com/areas/where-to-go-next.html",
+    "original": "https://steamcommunity.com/sharedfiles/filedetails/?id=3834454334"
+  }
+}
